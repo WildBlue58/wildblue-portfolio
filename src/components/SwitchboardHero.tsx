@@ -47,20 +47,22 @@ export function SwitchboardHero() {
   const gridSize = useResponsiveGrid()
   const [preset, setPreset] = useState<PresetKey>('wildblue')
   const baseSpec = useMemo(() => makePresetCells(preset, gridSize), [preset, gridSize])
-  const [cells, setCells] = useState<boolean[]>(() => baseSpec.cells)
-  const [inverted, setInverted] = useState(false)
+  const specKey = `${preset}:${gridSize}`
+  const [boardState, setBoardState] = useState<{ key: string; cells: boolean[]; inverted: boolean }>(() => ({
+    key: specKey,
+    cells: baseSpec.cells,
+    inverted: false,
+  }))
   const [userFlipped, setUserFlipped] = useState(0)
+
+  const cells = boardState.key === specKey ? boardState.cells : baseSpec.cells
+  const inverted = boardState.key === specKey ? boardState.inverted : false
 
   const paintingRef = useRef<{ active: boolean; targetState: boolean }>({
     active: false,
     targetState: true,
   })
   const waveTimersRef = useRef<number[]>([])
-
-  useEffect(() => {
-    setCells(baseSpec.cells)
-    setInverted(false)
-  }, [baseSpec])
 
   useEffect(() => {
     const stopPainting = () => {
@@ -75,15 +77,19 @@ export function SwitchboardHero() {
     }
   }, [])
 
-  const applyCell = useCallback((idx: number, nextValue: boolean) => {
-    setCells((prev) => {
-      if (prev[idx] === nextValue) return prev
-      const copy = prev.slice()
-      copy[idx] = nextValue
-      return copy
-    })
-    setUserFlipped((n) => n + 1)
-  }, [])
+  const applyCell = useCallback(
+    (idx: number, nextValue: boolean) => {
+      setBoardState((prev) => {
+        const current = prev.key === specKey ? prev.cells : baseSpec.cells
+        if (current[idx] === nextValue) return prev
+        const copy = current.slice()
+        copy[idx] = nextValue
+        return { key: specKey, cells: copy, inverted: prev.key === specKey ? prev.inverted : false }
+      })
+      setUserFlipped((n) => n + 1)
+    },
+    [baseSpec.cells, specKey],
+  )
 
   const handlePointerDown = (idx: number, e: React.PointerEvent) => {
     e.preventDefault()
@@ -110,8 +116,11 @@ export function SwitchboardHero() {
   }
 
   const handleInvert = () => {
-    setInverted((v) => !v)
-    setCells((prev) => prev.map((v) => !v))
+    setBoardState((prev) => {
+      const current = prev.key === specKey ? prev.cells : baseSpec.cells
+      const nextInv = prev.key === specKey ? !prev.inverted : true
+      return { key: specKey, cells: current.map((v) => !v), inverted: nextInv }
+    })
     setUserFlipped((n) => n + 1)
   }
 
@@ -121,23 +130,25 @@ export function SwitchboardHero() {
     const { cols, rows } = baseSpec
     for (let col = 0; col < cols; col++) {
       const t1 = window.setTimeout(() => {
-        setCells((prev) => {
-          const copy = prev.slice()
+        setBoardState((prev) => {
+          const current = prev.key === specKey ? prev.cells : baseSpec.cells
+          const copy = current.slice()
           for (let r = 0; r < rows; r++) {
             const idx = r * cols + col
             copy[idx] = !copy[idx]
           }
-          return copy
+          return { key: specKey, cells: copy, inverted: prev.key === specKey ? prev.inverted : false }
         })
       }, col * 18)
       const t2 = window.setTimeout(() => {
-        setCells((prev) => {
-          const copy = prev.slice()
+        setBoardState((prev) => {
+          const current = prev.key === specKey ? prev.cells : baseSpec.cells
+          const copy = current.slice()
           for (let r = 0; r < rows; r++) {
             const idx = r * cols + col
             copy[idx] = baseSpec.cells[idx]
           }
-          return copy
+          return { key: specKey, cells: copy, inverted: false }
         })
       }, col * 18 + 260)
       waveTimersRef.current.push(t1, t2)
@@ -147,8 +158,7 @@ export function SwitchboardHero() {
   const handleReset = () => {
     waveTimersRef.current.forEach((id) => window.clearTimeout(id))
     waveTimersRef.current = []
-    setInverted(false)
-    setCells(baseSpec.cells)
+    setBoardState({ key: specKey, cells: baseSpec.cells, inverted: false })
     setUserFlipped(0)
   }
 
