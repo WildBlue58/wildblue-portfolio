@@ -90,7 +90,7 @@ dialog.case-dialog {
   border-radius: 20px;
   background: var(--color-surface);
   color: var(--color-ink);
-  max-width: min(920px, calc(100vw - 24px));
+  max-width: min(1320px, calc(100vw - 24px));
   max-height: min(88svh, 860px);
   width: 100%;
   margin: auto;
