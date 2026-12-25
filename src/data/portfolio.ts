@@ -66,7 +66,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '基于 LangGraph + FastMCP + AG-UI 1.0 的可中断、可审批、可评测 DAG 编排台',
     summary:
       '面向线上排障与高危写操作场景打造的 Python 全栈 Agent 工作台。将中断审批门禁（HITL）与写工具执行物理分离，后端进程强杀重启后仍可从持久化 Checkpoint 与 Redis Streams 无缝续跑，并内置 20 条双轨消融评测。',
-    image: '/shots/relayflow.png',
+    image: '/shots/relayflow.webp',
     imageAlt: 'RelayFlow 高危写动作审批门禁与 DAG 工作流画布界面',
     repoUrl: 'https://github.com/WildBlue58',
     statusLabel: '旗舰原型 · 本地全链路验收',
@@ -90,7 +90,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '拍照识别 + 健康诊断 + 生长档案追踪的移动端优先 AI 养护应用',
     summary:
       '面向植物爱好者的全周期智能养护产品。融合多模态拍照识图诊断、实时 AI 问答助手、植物档案库、周期养护提醒与成就体系，在移动端与桌面端均保持流畅的触控体验。',
-    image: '/shots/greenly.png',
+    image: '/shots/greenly.webp',
     imageAlt: 'Greenly 小养首页植物健康概览与底部导航界面',
     liveUrl: 'https://greenly-olive.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/Greenly',
@@ -114,7 +114,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '零后端依赖，在浏览器 Web Worker 中本地推理微软 SpeechT5 模型',
     summary:
       '将 Transformer.js 与量化 ONNX 语音模型直接搬进浏览器运行的端侧 AI 应用。无需上传文本到云端服务器，缓存模型后即可完全离线合成语音，同时保护隐私并消除推理服务成本。',
-    image: '/shots/voiceforge.png',
+    image: '/shots/voiceforge.webp',
     imageAlt: 'VoiceForge AI 浏览器端量化 ONNX SpeechT5 模型加载界面',
     liveUrl: 'https://voice-forge-ai.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/VoiceForge-AI',
@@ -138,7 +138,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '从抓取清洗到 pgvector 1536 维检索与流式引用追溯的完整 RAG 链路',
     summary:
       '垂直领域知识库问答系统。打通网页抓取、清洗分块、OpenAI Embeddings 向量化、Supabase pgvector 自定义 RPC 余弦检索与 Vercel AI SDK 流式生成，所有回答严格附带上下文引用边界。',
-    image: '/shots/ragshuttle.png',
+    image: '/shots/ragshuttle.webp',
     imageAlt: 'RAGShuttle 羽智 RAG 极简问答首屏界面',
     liveUrl: 'https://rag-shuttle.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/RAGShuttle',
@@ -162,7 +162,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '支持拖拽编排、组件树管理、属性实时配置与撤销重做的低代码编辑器',
     summary:
       '企业级可视化页面搭建引擎。以标准化 JSON Schema 描述整棵组件树，左侧物料库拖拽入画布，右侧动态属性面板联动修改，并内置历史栈（Undo/Redo）与即时预览模式。',
-    image: '/shots/weavedream.png',
+    image: '/shots/weavedream.webp',
     imageAlt: 'WeaveDream 织梦三栏低代码画布编辑器界面',
     liveUrl: 'https://weave-dream.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/WeaveDream',
@@ -186,7 +186,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Vue 3 + uni-app 一套代码覆盖小程序/H5/App，配 Express + MySQL 全链路后端',
     summary:
       '完整的前后端分离电商工程实践。覆盖 JWT 认证、商品浏览与搜索、购物车、下单结算、地址管理、收藏评价与通知链路，兼顾多端适配与清晰的模块化接口边界。',
-    image: '/shots/easyshop.png',
+    image: '/shots/easyshop.webp',
     imageAlt: 'EasyShop 跨平台电商认证与移动端登录界面',
     liveUrl: 'https://easy-shop-liart.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/EasyShop',
@@ -210,7 +210,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '上传现实场景照片，自动拆解物体词汇、例句与语音跟读的交互式语言应用',
     summary:
       '结合视觉多模态大模型与浏览器语音朗读的趣味学习工具。用户拖拽或拍照上传生活图片，即可自动提取场景核心词汇并沉淀每日学习计数与复习历史。',
-    image: '/shots/visionlex.png',
+    image: '/shots/visionlex.webp',
     imageAlt: 'VisionLex 图词图片上传与学习计数界面',
     liveUrl: 'https://vision-lex.vercel.app',
     repoUrl: 'https://github.com/WildBlue58/VisionLex',
@@ -234,7 +234,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '内置离线 Python / NumPy / Pillow，网页里改代码 0.4s 实时渲染材质球与纹理采样',
     summary:
       '为深入掌握计算机图形学而构建的互动式实验书籍。无需安装任何环境，在浏览器里直接编辑漫反射光照、MVP 投影、纹理采样与骨骼蒙皮 Python 脚本，拖动滑块反向同步代码变量并实时看渲染图。',
-    image: '/shots/graphics-lab.png',
+    image: '/shots/graphics-lab.webp',
     imageAlt: 'Graphics Lab 在网页中编辑 Python 光照角度并实时渲染材质球的界面',
     repoUrl: 'https://github.com/WildBlue58',
     statusLabel: '离线交互实验 · 浏览器实测',
@@ -256,7 +256,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Vue 3 + ECharts + Node.js 多维指标联动的数据可视化仪表板',
     summary:
       '面向电商销售与运营分析的实时可视化大屏，涵盖多图表联动、品类排行与趋势钻取。注：原演示域名已下线，此处仅提供干净的 GitHub 源码仓库入口。',
-    image: '/shots/weavedream.png',
+    image: '/shots/jd-dashboard.webp',
     imageAlt: 'JD Dashboard 数据大屏源码归档展示',
     repoUrl: 'https://github.com/WildBlue58/jd-dashboard',
     stars: 1,
