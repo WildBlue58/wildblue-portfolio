@@ -35,7 +35,7 @@ export function ContactSwitchFooter() {
       <footer
         id="contact"
         className="relative overflow-hidden bg-[linear-gradient(180deg,#06161c_0%,#0b252d_60%,#0a2028_100%)] pt-24 pb-32 text-porcelain sm:pt-32"
-        aria-label="联系方式与互动开关条"
+        aria-label="联系方式与直达链接"
       >
         <div
           aria-hidden="true"
