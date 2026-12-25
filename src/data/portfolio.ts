@@ -55,7 +55,7 @@ export const PROFILE = {
   name: 'WildBlue',
   role: 'AI 应用全栈与前端交互工程师',
   location: '深圳 · 东华理工大学软件工程 2028 届（专业前 5%）',
-  availability: '开放 2027 暑期 / 日常 AI 全栈实习',
+  availability: '2028 届 · 开放 2027 暑期 / 日常 AI 全栈实习',
   email: '2398205893@qq.com',
   githubUrl: 'https://github.com/WildBlue58',
   juejinUrl: 'https://juejin.cn/user/957053856400634',
