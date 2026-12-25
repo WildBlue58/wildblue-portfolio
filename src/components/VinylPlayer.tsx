@@ -36,7 +36,7 @@ export function VinylPlayer({ track }: VinylPlayerProps) {
       data-spinning={spinning}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
-      className="vinyl-stage relative mx-auto aspect-square w-full max-w-[420px] select-none"
+      className="vinyl-stage relative mx-auto aspect-square w-full max-w-[250px] select-none sm:max-w-[340px] lg:max-w-[420px]"
       aria-label={`玻璃唱片机，正在展示《${track.song}》`}
     >
       <div className="vinyl-tilt absolute inset-0">
@@ -59,13 +59,13 @@ export function VinylPlayer({ track }: VinylPlayerProps) {
           >
             <div className="vinyl-label absolute top-1/2 left-1/2 aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full">
               <div className="flex h-full flex-col items-center justify-center gap-0.5 text-[#26120c]">
-                <span className="font-mono text-[7px] font-semibold tracking-[0.24em] sm:text-[8px]">
+                <span className="font-mono text-[6px] font-semibold tracking-[0.24em] sm:text-[8px]">
                   SIDE A
                 </span>
-                <span className="font-serif text-[24px] leading-none italic sm:text-[30px]">
+                <span className="font-serif text-[16px] leading-none italic sm:text-[24px] lg:text-[30px]">
                   WildBlue
                 </span>
-                <span className="font-mono text-[7px] tracking-[0.18em] opacity-70 sm:text-[8px]">
+                <span className="font-mono text-[6px] tracking-[0.18em] opacity-70 sm:text-[8px]">
                   2026 · 33⅓
                 </span>
                 <span
@@ -125,7 +125,9 @@ export function VinylPlayer({ track }: VinylPlayerProps) {
       {/* Floating control chips — functional liquid glass chrome */}
       <div className="glass-chip absolute bottom-[1%] left-1/2 flex max-w-[92%] -translate-x-1/2 items-center gap-2 rounded-full px-3.5 py-2 whitespace-nowrap sm:left-[-4%] sm:translate-x-0">
         <Disc3 className="h-3.5 w-3.5 shrink-0 text-ember-soft" aria-hidden="true" />
-        <span className="font-mono text-[10px] tracking-[0.16em] text-mist/65">NOW SPINNING</span>
+        <span className="hidden font-mono text-[10px] tracking-[0.16em] text-mist/65 sm:inline">
+          NOW SPINNING
+        </span>
         <span className="font-serif text-base leading-none text-porcelain italic sm:text-lg">
           《{track.song}》
         </span>

@@ -30,17 +30,17 @@
 
 ## 4. 组件语汇（Component Primitives）
 - **Liquid Glass Tabs（`LiquidNav`）**：`liquid-glass-surfaces` + WebGL2；把首屏 `<section>` 的夜航 canvas 作为 backdrop 采样。`tabWidth = min(92, floor((vw-44)/5))`，`height = min(64, tabWidth)`；aria `tablist/tab`、方向键与拖拽由库内置，`focus-visible` 为 2px 瓷白内描边。筛选条复用同一组件，采样独立的 filter scene canvas。
-- **Glass Switchboard（`GlassSwitchboard`）**：57×9（桌面）/ 51×9 / 45×9 玻璃胶囊开关点阵，拼出 `WILDBLUE` 或 `AI STACK`；支持点按、按住拖拽、触屏拖动、波浪扫描、反相、复原。开态为瓷白高光胶囊 + 深海底色拨片，关态为半透玻璃槽。
+- **Glass Switchboard（`GlassSwitchboard`）**：57×9（桌面）/ 51×9 / 45×9 玻璃胶囊开关点阵，拼出 `WILDBLUE` 或 `AI STACK`；支持点按、按住拖拽、触屏拖动、波浪扫描、反相、复原。开态为瓷白高光胶囊 + 深海底色拨片，关态为半透玻璃槽。键盘采用 roving tabindex（全点阵仅 1 个 Tab 停靠），方向键 / Home / End 移动，Enter / Space 切换。
 - **Vinyl Player（`VinylPlayer`）**：CSS 沟槽 + 旋转黑胶 + 唱片标签 + 唱臂 SVG + 玻璃封套。26s 线性旋转，暂停按钮始终可见；`prefers-reduced-motion` 下不自动旋转；指针移动带来 ≤9° 的倾斜（reduced 下禁用）。标签含 `SIDE A / WildBlue / 2026 · 33⅓`。
 - **Jay's Chapter List**：4 条 `<a href="#section">` 歌名章节（夜的第七章→作品墙、最伟大的作品→项目、一路向北→履历、稻香→联系），点击同步 `Now Spinning` 与唱片机显示；无音频。
 - **3D Scroll Walls**：保留左右弧面 Motion 滚动视差；壁面改为深色玻璃卡片（`.wall-card`）并叠 `.wall-lens` 两侧模糊折射带；中心为唱片沟槽环 `.wall-rings`；暂停按钮控制 `.wall-paused`。
 - **Project Gallery**：纸面展馆 + 液态玻璃筛选条 + RelayFlow 深色旗舰展台 + 非对称纸面卡片（软阴影单一层级，无边框叠重影）；hover 有 sheen 扫光与 1px 上浮。
 - **Project Dialog**：原生 `<dialog closedby="any">`；外壳为夜航深海玻璃框，内容为瓷纸 `.on-paper` 内页；保留实机截图 / 在线实时预览 tabs、Esc / 遮罩关闭与顶层进出场动画。
 - **Floating Dock（`.floating-dock`）**：滚动超过 55% 视口后出现的液态玻璃胶囊，包含顶部 / 作品 / 履历 / GitHub / 掘金 / 联系。
-- **Contact**：夜色页脚 + 玻璃收束；GitHub / 掘金 / 邮件三行开关；`哎哟，不错哦。` 作为 aria-hidden 的装饰签语。
+- **Contact**：夜色页脚 + 玻璃收束；GitHub / 掘金 / 邮件三行为真实玻璃胶囊链接（无装饰性假开关）；`哎哟，不错哦。` 作为 aria-hidden 的装饰签语。
 
 ## 5. 布局与响应式（Layout & Rhythm）
-- 首屏 `min-h-[100svh]`：顶部品牌 + 液态玻璃导航；左 7 列文案与歌单、右 5 列玻璃唱片机；底部横向玻璃点阵带。1440×900 下一屏包含以上全部。
+- 首屏 `min-h-[100svh]`：顶部品牌 + 液态玻璃导航；左 7 列文案与歌单、右 5 列玻璃唱片机；底部横向玻璃点阵带。1440×900 下一屏包含以上全部。移动端顺序为文案/CTA → 250px 唱片机 → 歌单 → 点阵，390×844 首屏内完整呈现唱片。
 - 作品墙：桌面 3 列弧面墙 + 中心宣言（最小 680px 高）；移动端切换为横向 snap 滑动带（卡片宽 262–310px）。
 - 项目馆：`1` 个旗舰主展 + 12 列非对称画廊（7/5 与 5/7 交错）；移动端单列。
 - 履历：纸面编辑内页；3 列纸面指标 + 3/5 分栏模块；移动端 3 列指标保留、模块单列。

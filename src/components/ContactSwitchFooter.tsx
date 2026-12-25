@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowUp, BookOpen, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, BookOpen, Check, Copy, Mail } from 'lucide-react'
 import { GitHubMark } from './GitHubMark'
 import { PROFILE } from '../data/portfolio'
 
 export function ContactSwitchFooter() {
   const [copied, setCopied] = useState(false)
   const [showDock, setShowDock] = useState(false)
-  const [switches, setSwitches] = useState<Record<string, boolean>>({
-    github: true,
-    juejin: true,
-    email: false,
-  })
 
   useEffect(() => {
     const updateDock = () => {
@@ -25,43 +20,15 @@ export function ContactSwitchFooter() {
     }
   }, [])
 
-  const toggleSwitch = (key: string) => {
-    setSwitches((prev) => ({ ...prev, [key]: !prev[key] }))
-  }
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email)
       setCopied(true)
-      setSwitches((prev) => ({ ...prev, email: true }))
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
       window.location.href = `mailto:${PROFILE.email}`
     }
   }
-
-  const renderSwitch = (label: string, onClick: () => void, checked: boolean) => (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      onClick={onClick}
-      className={[
-        'inline-flex h-7 w-13 shrink-0 cursor-pointer items-center rounded-full p-1 transition-[background-color,box-shadow] duration-200',
-        checked
-          ? 'bg-porcelain shadow-[inset_0_1px_2px_rgba(0,0,0,0.28)]'
-          : 'bg-white/[0.09] shadow-[inset_0_0_0_1px_rgba(228,239,235,0.16)]',
-      ].join(' ')}
-    >
-      <span
-        className={[
-          'h-5 w-5 rounded-full transition-transform duration-200',
-          checked ? 'translate-x-6 bg-sea' : 'translate-x-0 bg-mist/45',
-        ].join(' ')}
-      />
-    </button>
-  )
 
   return (
     <>
@@ -127,17 +94,15 @@ export function ContactSwitchFooter() {
                   <p className="font-mono text-xs text-salt/65">github.com/WildBlue58</p>
                 </div>
               </div>
-              <div className="ml-auto flex items-center gap-4">
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-medium text-porcelain underline hover:text-mist"
-                >
-                  打开主页
-                </a>
-                {renderSwitch('切换 GitHub 通道开关', () => toggleSwitch('github'), switches.github)}
-              </div>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="glass-chip ml-auto inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium text-porcelain no-underline transition-colors hover:bg-white/10"
+              >
+                打开主页
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 py-5">
@@ -150,17 +115,15 @@ export function ContactSwitchFooter() {
                   <p className="font-mono text-xs text-salt/65">juejin.cn/user/957053856400634</p>
                 </div>
               </div>
-              <div className="ml-auto flex items-center gap-4">
-                <a
-                  href={PROFILE.juejinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-medium text-porcelain underline hover:text-mist"
-                >
-                  阅读文章
-                </a>
-                {renderSwitch('切换掘金通道开关', () => toggleSwitch('juejin'), switches.juejin)}
-              </div>
+              <a
+                href={PROFILE.juejinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="glass-chip ml-auto inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium text-porcelain no-underline transition-colors hover:bg-white/10"
+              >
+                阅读文章
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 py-5">
@@ -171,15 +134,13 @@ export function ContactSwitchFooter() {
                   <p className="font-mono text-xs text-salt/65">{PROFILE.email}</p>
                 </div>
               </div>
-              <div className="ml-auto flex items-center gap-4">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="text-sm font-medium text-porcelain underline hover:text-mist"
-                >
-                  发送邮件
-                </a>
-                {renderSwitch('切换邮件通道开关', () => void copyEmail(), switches.email)}
-              </div>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="glass-chip ml-auto inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium text-porcelain no-underline transition-colors hover:bg-white/10"
+              >
+                发送邮件
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 

@@ -119,6 +119,59 @@ function navSizeForViewport() {
   return { height: Math.min(64, tabWidth), tabWidth }
 }
 
+function ChapterList({
+  activeTrack,
+  onSelect,
+  className,
+}: {
+  activeTrack: number
+  onSelect: (index: number) => void
+  className?: string
+}) {
+  return (
+    <div className={className}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="font-serif text-xl leading-none text-mist italic">
+          Jay&apos;s chapter list
+        </p>
+        <p className="text-[10px] tracking-[0.06em] text-mist/65">
+          点歌名跳章节 · 致敬周杰伦，无音频
+        </p>
+      </div>
+      <div className="mt-2 grid grid-cols-1 gap-x-5 sm:grid-cols-2">
+        {TRACKS.map((track, index) => {
+          const isActive = index === activeTrack
+          return (
+            <a
+              key={track.side}
+              href={`#${track.section}`}
+              onClick={() => onSelect(index)}
+              className={[
+                'group/track flex items-center gap-2.5 border-b py-2.5 text-left no-underline transition-colors',
+                isActive
+                  ? 'border-ember/60 text-porcelain'
+                  : 'border-white/10 text-salt/70 hover:border-white/30 hover:text-porcelain',
+              ].join(' ')}
+            >
+              <span className="font-mono text-[10px] tabular-nums text-ember-soft/80">
+                {track.side}
+              </span>
+              <span className="font-serif text-lg leading-none italic">《{track.song}》</span>
+              <span className="ml-auto flex items-center gap-1 text-[11px] text-mist/65">
+                {track.sectionLabel}
+                <ArrowDownRight
+                  className="h-3.5 w-3.5 transition-transform group-hover/track:translate-x-0.5 group-hover/track:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function GlassHero() {
   const sceneRef = useRef<HTMLElement>(null)
   const sceneCanvasRef = useRef<HTMLCanvasElement>(null)
@@ -246,9 +299,9 @@ export function GlassHero() {
         </div>
       </header>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1640px] flex-1 grid-cols-1 items-center gap-10 px-5 py-8 sm:px-8 sm:py-9 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-4">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1640px] flex-1 grid-cols-1 items-center gap-7 px-5 py-6 sm:gap-10 sm:px-8 sm:py-9 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-4">
         <div className="lg:col-span-7">
-          <p className="glass-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-salt/85">
+          <p className="glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] text-salt/85 sm:px-3.5 sm:text-xs">
             <span
               className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_0_3px_rgba(143,216,199,0.16)]"
               aria-hidden="true"
@@ -256,22 +309,22 @@ export function GlassHero() {
             {PROFILE.availability}
           </p>
 
-          <h1 className="mt-5 max-w-[19ch] font-display text-[clamp(2.25rem,3.95vw,3.7rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-balance text-porcelain">
+          <h1 className="mt-4 max-w-[19ch] font-display text-[clamp(2.05rem,3.95vw,3.7rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-balance text-porcelain sm:mt-5">
             AI 全栈与前端交互工程师。
             <span className="mt-1 block font-serif text-[0.92em] leading-[1.08] font-normal tracking-[-0.015em] text-mist italic">
               每个状态，都经得起实机验收。
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[54ch] text-[15px] leading-relaxed text-salt/75 sm:text-base">
+          <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-salt/75 sm:mt-5 sm:text-[15px] md:text-base">
             WildBlue · 腾讯光子、节升 MES、KongPaper 三段全栈实习；专注可恢复 Agent
             工作流、低延迟前端架构与真机可玩作品。
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
             <a
               href="#projects"
-              className="sheen inline-flex items-center gap-1.5 rounded-full bg-porcelain px-5 py-3 text-sm font-semibold text-night no-underline transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white"
+              className="sheen inline-flex items-center gap-1.5 rounded-full bg-porcelain px-4 py-2.5 text-sm font-semibold text-night no-underline transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white sm:px-5 sm:py-3"
             >
               浏览全部作品
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -280,63 +333,32 @@ export function GlassHero() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="glass-chip inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-porcelain no-underline transition-colors hover:bg-white/10"
+              className="glass-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-medium text-porcelain no-underline transition-colors hover:bg-white/10 sm:px-4 sm:py-3"
             >
               <GitHubMark className="h-4 w-4" />
               GitHub 主页
             </a>
           </div>
 
-          <div className="mt-7 max-w-[560px]">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <p className="font-serif text-xl leading-none text-mist italic">
-                Jay&apos;s chapter list
-              </p>
-              <p className="text-[10px] tracking-[0.06em] text-mist/65">
-                点歌名跳章节 · 致敬周杰伦，无音频
-              </p>
-            </div>
-            <div className="mt-2 grid grid-cols-1 gap-x-5 sm:grid-cols-2">
-              {TRACKS.map((track, index) => {
-                const isActive = index === activeTrack
-                return (
-                  <a
-                    key={track.side}
-                    href={`#${track.section}`}
-                    onClick={() => setActiveTrack(index)}
-                    className={[
-                      'group/track flex items-center gap-2.5 border-b py-2.5 text-left no-underline transition-colors',
-                      isActive
-                        ? 'border-ember/60 text-porcelain'
-                        : 'border-white/10 text-salt/70 hover:border-white/30 hover:text-porcelain',
-                    ].join(' ')}
-                  >
-                    <span className="font-mono text-[10px] tabular-nums text-ember-soft/80">
-                      {track.side}
-                    </span>
-                    <span className="font-serif text-lg leading-none italic">
-                      《{track.song}》
-                    </span>
-                    <span className="ml-auto flex items-center gap-1 text-[11px] text-mist/65">
-                      {track.sectionLabel}
-                      <ArrowDownRight
-                        className="h-3.5 w-3.5 transition-transform group-hover/track:translate-x-0.5 group-hover/track:translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </a>
-                )
-              })}
-            </div>
-          </div>
+          <ChapterList
+            activeTrack={activeTrack}
+            onSelect={setActiveTrack}
+            className="mt-7 hidden max-w-[560px] lg:block"
+          />
         </div>
 
-        <div className="flex flex-col items-center gap-3 lg:col-span-5">
+        <div className="flex flex-col items-center gap-2 sm:gap-3 lg:col-span-5">
           <VinylPlayer track={TRACKS[activeTrack]} />
-          <p className="text-center text-[11px] text-mist/60 lg:text-right">
+          <p className="hidden text-center text-[11px] text-mist/60 sm:block lg:text-right">
             视觉唱片 · 点击可暂停旋转 · 标签只作氛围
           </p>
         </div>
+
+        <ChapterList
+          activeTrack={activeTrack}
+          onSelect={setActiveTrack}
+          className="max-w-[560px] lg:hidden"
+        />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1640px] border-t border-white/10 px-5 pt-3 pb-5 sm:px-8 lg:px-12">

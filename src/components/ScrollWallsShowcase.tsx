@@ -137,7 +137,7 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
             </h2>
 
             <p className="mt-4 font-serif text-xl text-mist/80 italic sm:text-2xl">
-              Seven real builds, hung in the night.
+              Eight real builds, hung in the night.
             </p>
 
             <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-salt/70 sm:text-base">

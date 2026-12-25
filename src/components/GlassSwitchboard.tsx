@@ -49,9 +49,12 @@ export function GlassSwitchboard() {
     inverted: boolean
   }>(() => ({ key: specKey, cells: baseSpec.cells, inverted: false }))
   const [userFlipped, setUserFlipped] = useState(0)
+  const [focusIndex, setFocusIndex] = useState(0)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   const cells = boardState.key === specKey ? boardState.cells : baseSpec.cells
   const inverted = boardState.key === specKey ? boardState.inverted : false
+  const focusPosition = Math.min(focusIndex, cells.length - 1)
 
   const paintingRef = useRef<{ active: boolean; targetState: boolean }>({
     active: false,
@@ -110,6 +113,31 @@ export function GlassSwitchboard() {
       const idx = Number(idxAttr)
       if (!Number.isNaN(idx)) applyCell(idx, paintingRef.current.targetState)
     }
+  }
+
+  const handleCellKeyDown = (idx: number, event: React.KeyboardEvent<HTMLButtonElement>) => {
+    const { cols: gridCols, rows: gridRows } = GRID[size]
+    const row = Math.floor(idx / gridCols)
+    const col = idx % gridCols
+    let next = idx
+
+    if (event.key === 'ArrowRight') next = row * gridCols + ((col + 1) % gridCols)
+    else if (event.key === 'ArrowLeft') next = row * gridCols + ((col - 1 + gridCols) % gridCols)
+    else if (event.key === 'ArrowDown') next = ((row + 1) % gridRows) * gridCols + col
+    else if (event.key === 'ArrowUp') next = ((row - 1 + gridRows) % gridRows) * gridCols + col
+    else if (event.key === 'Home') next = row * gridCols
+    else if (event.key === 'End') next = row * gridCols + gridCols - 1
+    else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      applyCell(idx, !cells[idx])
+      return
+    } else {
+      return
+    }
+
+    event.preventDefault()
+    setFocusIndex(next)
+    gridRef.current?.querySelector<HTMLButtonElement>(`[data-cell-idx="${next}"]`)?.focus()
   }
 
   const handleInvert = () => {
@@ -220,11 +248,16 @@ export function GlassSwitchboard() {
         </div>
       </div>
 
+      <p id="switchboard-hint" className="sr-only">
+        使用方向键在点阵间移动，按空格或回车切换开关；也可以按住鼠标或手指拖动连续拨动。
+      </p>
       <div
+        ref={gridRef}
         className={`mt-3 grid w-full touch-none ${gapClass}`}
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
         role="group"
         aria-label="可拖拽拨动的 WILDBLUE 液态玻璃开关点阵"
+        aria-describedby="switchboard-hint"
         onPointerMove={handleTouchMove}
       >
         {cells.map((isOn, idx) => (
@@ -232,8 +265,11 @@ export function GlassSwitchboard() {
             key={idx}
             type="button"
             data-cell-idx={idx}
+            tabIndex={idx === focusPosition ? 0 : -1}
             aria-pressed={isOn}
             aria-label={`开关 ${idx + 1}，当前${isOn ? '开启' : '关闭'}`}
+            onFocus={() => setFocusIndex(idx)}
+            onKeyDown={(event) => handleCellKeyDown(idx, event)}
             onPointerDown={(event) => handlePointerDown(idx, event)}
             onPointerEnter={() => handlePointerEnter(idx)}
             className={[
