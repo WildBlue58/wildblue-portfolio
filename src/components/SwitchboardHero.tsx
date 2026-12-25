@@ -293,9 +293,9 @@ export function SwitchboardHero() {
       </div>
 
       {/* Bottom statement row (Switchboard Folio bottom hierarchy) */}
-      <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 items-end gap-6 border-t border-white/15 px-5 py-6 sm:px-8 lg:grid-cols-12 lg:py-8">
+      <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 items-end gap-6 border-t border-white/15 px-5 pt-6 pb-8 sm:px-8 lg:grid-cols-12 lg:py-8">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-white sm:text-5xl">
+          <h1 className="font-display text-[26px] leading-[1.14] font-semibold tracking-[-0.03em] text-balance text-white sm:text-5xl sm:leading-[1.08]">
             AI 全栈与前端交互工程师。
             <br />
             每个状态，都经得起实机验收。

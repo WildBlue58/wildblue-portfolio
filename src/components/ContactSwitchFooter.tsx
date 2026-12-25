@@ -1,15 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUp, BookOpen, Check, Copy, Mail } from 'lucide-react'
 import { GitHubMark } from './GitHubMark'
 import { PROFILE } from '../data/portfolio'
 
 export function ContactSwitchFooter() {
   const [copied, setCopied] = useState(false)
+  const [showDock, setShowDock] = useState(false)
   const [switches, setSwitches] = useState<Record<string, boolean>>({
     github: true,
     juejin: true,
     email: false,
   })
+
+  useEffect(() => {
+    const updateDock = () => {
+      setShowDock(window.scrollY > window.innerHeight * 0.55)
+    }
+    updateDock()
+    window.addEventListener('scroll', updateDock, { passive: true })
+    window.addEventListener('resize', updateDock, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateDock)
+      window.removeEventListener('resize', updateDock)
+    }
+  }, [])
 
   const toggleSwitch = (key: string) => {
     setSwitches((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -193,38 +207,48 @@ export function ContactSwitchFooter() {
         </div>
       </footer>
 
-      {/* macOS-style floating quick dock (from 3D Scroll Walls inspiration) */}
+      {/* macOS-style floating quick dock — appears after scrolling past the hero */}
       <nav
         aria-label="快捷浮动导航栏"
-        className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full bg-surface/92 px-2 py-1.5 shadow-[0_12px_32px_rgba(13,17,23,0.14)] backdrop-blur-md"
+        aria-hidden={!showDock}
+        className={[
+          'fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-1 rounded-full bg-surface/94 px-2 py-1.5 shadow-[0_12px_32px_rgba(13,17,23,0.14)] backdrop-blur-md transition-all duration-300',
+          showDock
+            ? 'pointer-events-auto translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-6 opacity-0',
+        ].join(' ')}
       >
         <a
           href="#top"
+          tabIndex={showDock ? 0 : -1}
           aria-label="回到顶部开关面板"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt sm:px-3"
         >
-          <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="hidden sm:inline">开关</span>
         </a>
         <a
           href="#projects"
-          className="inline-flex h-9 items-center rounded-full px-3 text-xs font-medium text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
+          tabIndex={showDock ? 0 : -1}
+          className="inline-flex h-9 shrink-0 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt sm:px-3"
         >
           作品
         </a>
         <a
           href="#experience"
-          className="inline-flex h-9 items-center rounded-full px-3 text-xs font-medium text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
+          tabIndex={showDock ? 0 : -1}
+          className="inline-flex h-9 shrink-0 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-ink-2 no-underline transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt sm:px-3"
         >
           履历
         </a>
-        <span className="mx-0.5 h-4 w-px bg-line" aria-hidden="true" />
+        <span className="mx-0.5 h-4 w-px shrink-0 bg-line" aria-hidden="true" />
         <a
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noreferrer"
+          tabIndex={showDock ? 0 : -1}
           aria-label="访问 WildBlue GitHub"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-2 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
         >
           <GitHubMark className="h-4 w-4" />
         </a>
@@ -232,18 +256,20 @@ export function ContactSwitchFooter() {
           href={PROFILE.juejinUrl}
           target="_blank"
           rel="noreferrer"
+          tabIndex={showDock ? 0 : -1}
           aria-label="访问 WildBlue 掘金专栏"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-2 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas hover:text-cobalt"
         >
           <BookOpen className="h-4 w-4" aria-hidden="true" />
         </a>
         <button
           type="button"
+          tabIndex={showDock ? 0 : -1}
           onClick={() => void copyEmail()}
           aria-label="复制联系邮箱"
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-cobalt px-3.5 text-xs font-medium text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-cobalt-deep"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-cobalt px-3.5 text-xs font-medium whitespace-nowrap text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-cobalt-deep"
         >
-          {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Mail className="h-3.5 w-3.5" aria-hidden="true" />}
+          {copied ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
           <span>{copied ? '已复制' : '联系'}</span>
         </button>
       </nav>

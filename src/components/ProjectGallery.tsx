@@ -94,19 +94,19 @@ export function ProjectGallery({ onSelectProject }: ProjectGalleryProps) {
             <button
               type="button"
               onClick={() => onSelectProject(featured)}
-              className="group relative block overflow-hidden bg-[#ECEEF2] text-left lg:col-span-7"
+              className="group relative flex items-center justify-center overflow-hidden bg-[#ECEEF2] p-4 text-left sm:p-6 lg:col-span-7"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden lg:h-full lg:aspect-auto">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-surface">
                 <img
                   src={featured.image}
                   alt={featured.imageAlt}
                   width={1280}
                   height={800}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
               </div>
-              <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
+              <span className="absolute top-6 left-6 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm sm:top-8 sm:left-8">
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 主展旗舰 · {featured.year}
               </span>

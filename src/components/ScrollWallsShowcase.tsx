@@ -17,12 +17,11 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
     offset: ['start end', 'end start'],
   })
 
-  // As the user scrolls through the section, the curved 3D walls glide outward
-  // and straighten slightly, framing the center manifesto.
-  const leftX = useTransform(scrollYProgress, [0.15, 0.85], ['0%', '-14%'])
-  const rightX = useTransform(scrollYProgress, [0.15, 0.85], ['0%', '14%'])
-  const leftRot = useTransform(scrollYProgress, [0.15, 0.85], [22, 10])
-  const rightRot = useTransform(scrollYProgress, [0.15, 0.85], [-22, -10])
+  // Keep lateral glide within container padding so 3D ribbon titles are never clipped.
+  const leftX = useTransform(scrollYProgress, [0.15, 0.85], ['3%', '-3%'])
+  const rightX = useTransform(scrollYProgress, [0.15, 0.85], ['-3%', '3%'])
+  const leftRot = useTransform(scrollYProgress, [0.15, 0.85], [16, 6])
+  const rightRot = useTransform(scrollYProgress, [0.15, 0.85], [-16, -6])
 
   const leftItems = [PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[3]]
   const rightItems = [PROJECTS[4], PROJECTS[5], PROJECTS[6], PROJECTS[7]]
@@ -73,8 +72,13 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
         <div className="relative grid grid-cols-1 items-center gap-10 lg:min-h-[680px] lg:grid-cols-12">
           {/* Left 3D Wall (Desktop) */}
           <div
-            className="hidden h-[640px] overflow-hidden lg:col-span-3 lg:block"
-            style={{ perspective: '1100px' }}
+            className="hidden h-[640px] overflow-hidden px-3 lg:col-span-3 lg:block"
+            style={{
+              perspective: '1100px',
+              maskImage: 'linear-gradient(to bottom, transparent, black 9%, black 91%, transparent)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent, black 9%, black 91%, transparent)',
+            }}
           >
             <motion.div
               style={
@@ -171,8 +175,13 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
 
           {/* Right 3D Wall (Desktop) */}
           <div
-            className="hidden h-[640px] overflow-hidden lg:col-span-3 lg:block"
-            style={{ perspective: '1100px' }}
+            className="hidden h-[640px] overflow-hidden px-3 lg:col-span-3 lg:block"
+            style={{
+              perspective: '1100px',
+              maskImage: 'linear-gradient(to bottom, transparent, black 9%, black 91%, transparent)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent, black 9%, black 91%, transparent)',
+            }}
           >
             <motion.div
               style={
