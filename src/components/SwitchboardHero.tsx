@@ -304,7 +304,7 @@ export function SwitchboardHero() {
 
         <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end lg:text-right">
           <p className="max-w-[44ch] text-sm leading-relaxed text-cobalt-tint sm:text-[15px]">
-            王博扬（WildBlue）· 腾讯光子、节升 MES、KongPaper 三段全栈实习经历；专注可恢复 Agent 工作流、低延迟前端架构与真机可玩作品。
+            WildBlue · 腾讯光子、节升 MES、KongPaper 三段全栈实习经历；专注可恢复 Agent 工作流、低延迟前端架构与真机可玩作品。
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a

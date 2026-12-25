@@ -201,7 +201,7 @@ export function ContactSwitchFooter() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-cobalt-tint">
-            <p>© 2026 WildBlue（王博扬）· React 19 + Tailwind CSS 4 + Motion + Lenis</p>
+            <p>© 2026 WildBlue · React 19 + Tailwind CSS 4 + Motion + Lenis</p>
             <p className="font-mono">Switchboard × 3D Scroll Walls</p>
           </div>
         </div>
