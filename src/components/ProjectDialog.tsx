@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react'
-import { ExternalLink, Star, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ExternalLink, MonitorPlay, Star, X } from 'lucide-react'
 import { GitHubMark } from './GitHubMark'
 import type { ProjectItem } from '../data/portfolio'
 
@@ -27,6 +27,82 @@ function canTransitionDisplay(): boolean {
 
 function supportsTopLayerExit(): boolean {
   return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay()
+}
+
+function ProjectPreview({ project }: { project: ProjectItem }) {
+  const [previewMode, setPreviewMode] = useState<'shot' | 'live'>('shot')
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="预览方式"
+          className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={previewMode === 'shot'}
+            onClick={() => setPreviewMode('shot')}
+            className={[
+              'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+              previewMode === 'shot' ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink',
+            ].join(' ')}
+          >
+            实机截图
+          </button>
+          {project.liveUrl && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={previewMode === 'live'}
+              onClick={() => setPreviewMode('live')}
+              className={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
+                previewMode === 'live' ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink',
+              ].join(' ')}
+            >
+              <MonitorPlay className="h-3.5 w-3.5" aria-hidden="true" />
+              在线实时预览
+            </button>
+          )}
+        </div>
+        <span className="text-xs text-ink-muted">
+          {previewMode === 'live' && project.liveUrl
+            ? '直接内嵌加载线上站点，可交互操作'
+            : '来自最新生产构建的真实运行画面'}
+        </span>
+      </div>
+
+      <div className="mt-3 overflow-hidden rounded-xl border border-line bg-[#ECEEF2]">
+        {previewMode === 'live' && project.liveUrl ? (
+          <iframe
+            key={project.liveUrl}
+            src={project.liveUrl}
+            title={`${project.name} 在线实时预览`}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            allow="clipboard-read; clipboard-write; fullscreen"
+            className="h-[min(62svh,600px)] w-full bg-white"
+          />
+        ) : (
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width={1280}
+            height={800}
+            className="aspect-[16/10] w-full object-cover object-top"
+          />
+        )}
+      </div>
+      {previewMode === 'live' && project.liveUrl && (
+        <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
+          若站点策略导致内嵌预览无法加载，请点击下方「打开在线演示」在新标签页访问。
+        </p>
+      )}
+    </>
+  )
 }
 
 export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
@@ -142,15 +218,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
 
           {/* Scrollable content */}
           <div className="overflow-y-auto px-6 py-6 sm:px-8">
-            <div className="overflow-hidden rounded-xl border border-line bg-[#ECEEF2]">
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                width={1280}
-                height={800}
-                className="aspect-[16/10] w-full object-cover object-top"
-              />
-            </div>
+            <ProjectPreview key={project.id} project={project} />
 
             <p className="mt-6 max-w-[68ch] text-[15px] leading-relaxed text-ink-2">
               {project.summary}

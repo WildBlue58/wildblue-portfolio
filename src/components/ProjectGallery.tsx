@@ -34,7 +34,7 @@ export function ProjectGallery({ onSelectProject }: ProjectGalleryProps) {
             精选项目与开源仓库
           </h2>
           <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-            全部来自真实开发交付与 GitHub 公开仓库（已剔除 Fork 与练习代码）。所有标明“在线可访问”的项目均已实测返回 200，可点开卡片查看架构细节或直达演示。
+            全部来自真实开发交付与 GitHub 公开仓库（已剔除 Fork 与练习代码）。配图均已替换为最新生产构建的真实运行画面，点开卡片可查看架构细节、实机截图或直接内嵌预览在线站点。
           </p>
         </div>
 

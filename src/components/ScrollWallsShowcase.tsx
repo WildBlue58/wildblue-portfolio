@@ -23,8 +23,9 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
   const leftRot = useTransform(scrollYProgress, [0.15, 0.85], [16, 6])
   const rightRot = useTransform(scrollYProgress, [0.15, 0.85], [-16, -6])
 
-  const leftItems = [PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[3]]
-  const rightItems = [PROJECTS[4], PROJECTS[5], PROJECTS[6], PROJECTS[7]]
+  const wallProjects = PROJECTS.filter((project) => project.id !== 'graphics-lab')
+  const leftItems = wallProjects.slice(0, 4)
+  const rightItems = wallProjects.slice(4, 8)
 
   const renderWallCard = (project: ProjectItem, keyPrefix: string, isPriority = false) => (
     <button
@@ -125,14 +126,14 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
             </h2>
 
             <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-ink-2 sm:text-base">
-              两侧弧面墙上全部是真实项目的运行实拍——从 LangGraph + FastMCP 工作流编排、浏览器端离线语音模型，到可视化低代码画布与离线 Python 图形学实验，点击任一屏幕即可展开架构拆解。
+              两侧弧面墙上全部是真实项目的最新运行实拍——从 LangGraph + FastMCP 工作流编排、浏览器端离线语音模型，到可视化低代码画布与可核对的电商数据驾驶舱，点击任一屏幕即可展开架构拆解或在线实时预览。
             </p>
 
             {/* Key verifiable engineering credentials (clean horizontal meta bar, not generic stat cards) */}
             <dl className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-line py-4 text-sm">
               <div className="flex items-baseline gap-2">
                 <dt className="text-ink-muted">在线实测</dt>
-                <dd className="font-mono font-semibold tabular-nums text-ink">6 个 Vercel 活站</dd>
+                <dd className="font-mono font-semibold tabular-nums text-ink">7 个 Vercel 活站</dd>
               </div>
               <div className="flex items-baseline gap-2">
                 <dt className="text-ink-muted">大厂与产业实习</dt>
@@ -200,7 +201,7 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
 
           {/* Mobile & Tablet Horizontal Showcase Ribbon (zero overflow, swipeable) */}
           <div className="mt-2 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 lg:hidden">
-            {PROJECTS.slice(0, 8).map((p, i) => (
+            {wallProjects.map((p, i) => (
               <div key={p.id} className="w-[270px] shrink-0 snap-start sm:w-[310px]">
                 {renderWallCard(p, 'mob', i === 0)}
               </div>
