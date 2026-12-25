@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import Lenis from 'lenis'
-import { SwitchboardHero } from './components/SwitchboardHero'
+import { GlassHero } from './components/GlassHero'
 import { ScrollWallsShowcase } from './components/ScrollWallsShowcase'
 import { ProjectGallery } from './components/ProjectGallery'
 import { ExperienceAndCraft } from './components/ExperienceAndCraft'
@@ -36,16 +36,16 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-canvas text-ink">
+      <div className="min-h-screen bg-night text-porcelain">
         <a
           href="#projects"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-cobalt"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-porcelain focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-night"
         >
           跳转到精选项目
         </a>
 
         <main>
-          <SwitchboardHero />
+          <GlassHero />
           <ScrollWallsShowcase onSelectProject={setSelectedProject} />
           <ProjectGallery onSelectProject={setSelectedProject} />
           <ExperienceAndCraft />
