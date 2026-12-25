@@ -27,7 +27,7 @@ export function ProjectGallery({ onSelectProject }: ProjectGalleryProps) {
   const rest = filtered.filter((p) => p !== featured)
 
   return (
-    <section id="projects" className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 sm:py-32" aria-label="精选项目陈列馆">
+    <section id="projects" className="mx-auto max-w-[1640px] px-5 py-24 sm:px-8 lg:px-12 sm:py-32" aria-label="精选项目陈列馆">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-balance text-ink sm:text-5xl">

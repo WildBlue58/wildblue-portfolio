@@ -20,16 +20,34 @@ export interface ProjectItem {
   architectureNote: string
 }
 
+export interface InternshipMetric {
+  value: string
+  label: string
+}
+
+export interface InternshipModule {
+  title: string
+  detail: string
+}
+
 export interface InternshipItem {
   id: string
   company: string
+  logo: string
+  logoAlt: string
+  department: string
   product: string
   role: string
   period: string
   city: string
+  website?: string
+  websiteLabel?: string
+  scaleTag: string
+  overview: string
+  metrics: InternshipMetric[]
+  modules: InternshipModule[]
   stack: string[]
-  impact: string
-  bullets: string[]
+  featured?: boolean
 }
 
 export const PROFILE = {
@@ -276,46 +294,165 @@ export const INTERNSHIPS: InternshipItem[] = [
   {
     id: 'tencent-lightspeed',
     company: '腾讯光子工作室群',
+    logo: '/logos/logo_tencent.png',
+    logoAlt: '腾讯光子工作室群 Logo',
+    department: '光子艺术部',
     product: 'LightMarket / 和平精英 AI 资产平台',
     role: '技术美术（全栈开发实习生）',
-    period: '2026.04 — 2026.10',
+    period: '2026.04 — 至今',
     city: '深圳',
-    stack: ['React', 'TypeScript', 'Three.js', 'Node.js', 'Python', 'Playwright'],
-    impact: '主搜索组件 5162 → 1066 行 · 5000 项虚拟化 DOM ≤ 120 · 69 条 FBX 组合校验',
-    bullets: [
-      '接入关键词 + 向量 AI 混合检索，按完整 project_path 隔离搜索缓存与权限范围',
-      '分阶段重构核心搜索页并收口 Hook / Service，缩略图改为批量预取 + IndexedDB 复用（50 条仅 1 次请求 454ms）',
-      '实现 OIDC / PKCE 安全登录中继并兼容 UE 客户端随机回环端口；基于 Three.js 打通角色与动作 FBX 运行时组合预览',
+    scaleTag: '9.1 万行核心前端源码 · 4.8 万+ 美术资产',
+    overview:
+      '面向游戏美术资产生产链路，独立推进 LightMarket 资产平台（约 9.1 万行前端源码）全周期演进，承担现代构建与全量 TS 迁移、AI 混合检索、高并发缓存、Three.js 3D 预览内核及企业级认证安全治理。',
+    featured: true,
+    metrics: [
+      { value: '9.1 万行', label: '核心源码全周期演进 · TS 严格模式 97.6%（434 文件）' },
+      { value: '5162 → 1066', label: '核心搜索页拆分收口 · 405 单测 + 101 E2E 门禁' },
+      { value: '4.8 万+', label: '文本向量 / 相似资产 / 关键词六维混合检索' },
+      { value: 'DOM ≤ 120', label: '5000 项虚拟化 · 50 条批量取图 1 次 454ms' },
+    ],
+    modules: [
+      {
+        title: '工程现代化重构与全量 TS 迁移',
+        detail:
+          '主导将 CRA 5 / Jest 迁移至 Vite 7 + Vitest 4 + ESLint 9，分批推进业务代码 TS 严格模式迁移（434 个 TS/TSX 文件，占比 97.6%）；接入 OpenAPI 契约类型校验门禁、消除循环依赖，拆分核心搜索页（5162 → 1066 行），维护 405 个单测 + 101 个 E2E 与 WebGL 串行快跑门禁。',
+      },
+      {
+        title: 'AI 混合检索与高频竞态治理',
+        detail:
+          '对接文本向量、相似资产与关键词混合检索及六维筛选，支撑 4.8 万+ 级资产检索与直链自动定位；基于 project_path 隔离多工作室私库及暗黑参考库，采用纯策略计划函数与 AbortSignal + 代际号防止高频切换时的迟到响应污染。',
+      },
+      {
+        title: '全链路加载与首屏性能优化',
+        detail:
+          '实现 500 项起列表/网格虚拟化（5000 项 Mock 目录 DOM ≤ 120）与动作库分页渐进出卡；将逐卡取图重构为批量预取 + LRU / IndexedDB 代际隔离缓存（50 条结果仅 1 次批量请求 454ms、单图请求为 0），按需懒加载详情抽屉并拆分 vendor 分块瘦身首屏。',
+      },
+      {
+        title: '3D / 动作 / 材质在线预览内核',
+        detail:
+          '基于 Three.js 构建统一预览内核，实现 GLB/FBX 二进制头校验、ASCII FBX 注释误判兼容、动作与角色骨架运行时组合（69 条动作校验、67 根骨骼树观察）、LOD 切换、HDR 光照与多通道贴图灯箱，建立卸载中止与 WebGL/GPU 资源显式释放机制。',
+      },
+      {
+        title: '企业认证、多域路由与安全治理',
+        detail:
+          '实现 OIDC / PKCE 单飞续期、Device Flow 卸载/迟到守卫及 UE 客户端随机回环端口安全回跳；适配正式域名与内网健康探测自动跳转，落地双权限校验、下载申领合规拦截及静态配置与埋点 URL 敏感参数脱敏。',
+      },
+    ],
+    stack: [
+      'React 18',
+      'TypeScript 5',
+      'Three.js',
+      'Vite 7',
+      'Node.js',
+      'OpenAPI',
+      'Vitest',
+      'Playwright',
     ],
   },
   {
     id: 'jiesheng-mes',
     company: '节升工业软件',
+    logo: '/logos/logo_jiesheng.png',
+    logoAlt: '节升工业软件 Logo',
+    department: '工业软件研发部',
     product: 'MES / MOM 制造执行系统',
-    role: '全栈开发实习生',
+    role: '全栈开发实习生 · 前后端与业务流程开发',
     period: '2025.10 — 2026.03',
     city: '广东',
-    stack: ['Vue 3', 'FastAPI', 'SQLAlchemy', 'PostgreSQL 14', 'Alembic'],
-    impact: '5 类双 Session 并发竞争拦截 · 30,113 行 × 47 列 0 失败幂等导入',
-    bullets: [
-      '贯穿领域模型、Alembic 迁移、FastAPI 与 Vue 页面，交付工单审核、串并行派工、分次报工与委外收发闭环',
-      '围绕核心写入链路设计事务、固定锁序与余量校验，经真实 PostgreSQL 双 Session 竞争验证杜绝超报超发',
-      '落地通用 FieldPolicy 字段隐藏/只读权限与跨工序在途备料流转，前后端统一拦截与过滤响应',
+    website: 'https://www.gdjshl.cn',
+    websiteLabel: 'gdjshl.cn',
+    scaleTag: '工业制造执行全链路 · PostgreSQL 强一致闭环',
+    overview:
+      '参与 MES / MOM 全栈开发，独立覆盖生产执行领域建模、PostgreSQL 并发事务一致性、万级历史数据幂等导入、通用字段权限与跨工序在途备料追踪，并主导多角色真实浏览器验收。',
+    metrics: [
+      { value: '30,113 × 47', label: '历史生产数据导入 0 失败 · 重复导入 0 新增/更新' },
+      { value: '5 类并发', label: '真实 PostgreSQL 双 Session 锁序与余量竞争拦截' },
+      { value: 'FieldPolicy', label: '表单隐藏/只读前后端统一拦截与组织隔离' },
+      { value: '全链路闭环', label: '领域模型 → Alembic → FastAPI → Vue 3 页面' },
+    ],
+    modules: [
+      {
+        title: '生产执行领域闭环',
+        detail:
+          '贯穿领域模型、Alembic 迁移、FastAPI 服务与 Vue 页面，实现工单审核、串并行派工、分次报工、返工及委外收发；以已审核单据统一数量口径，在隔离环境完成多角色业务验收。',
+      },
+      {
+        title: 'PostgreSQL 并发一致性',
+        detail:
+          '围绕派工、报工、工序转移及委外收发建立事务、固定锁序与余量校验；通过真实 PostgreSQL 双 Session 的 5 类并发竞争验证，彻底阻止超报、超发和超收。',
+      },
+      {
+        title: '批量历史数据幂等导入',
+        detail:
+          '扩展生产历史导入，支持字段映射、来源保留、整批回滚与幂等校验；本地 PostgreSQL / Chrome 实测验收 30,113 行、47 列，失败 0，重复导入新增与更新均为 0。',
+      },
+      {
+        title: '通用字段权限（FieldPolicy）',
+        detail:
+          '扩展 FieldPolicy 为表单隐藏 / 只读策略，联动动态样本、批量修改与导出；后端统一拦截受限字段写入并过滤响应，完成管理员 / 操作员浏览器验收，保留只读原值与组织隔离。',
+      },
+      {
+        title: '多工艺备料在途流转',
+        detail:
+          '实现跨工序独立转出、在途跟踪与确认转入，结合行锁与版本校验保护流转顺序；交付动态工序报表及 CSV 导出，在真实浏览器验证逐工序流转、持久化与库存边界。',
+      },
+    ],
+    stack: [
+      'Vue 3',
+      'Element Plus',
+      'Pinia',
+      'FastAPI',
+      'SQLAlchemy',
+      'PostgreSQL 14',
+      'Alembic',
     ],
   },
   {
     id: 'kongpaper',
     company: 'ThinkThinkSyn',
-    product: 'KongPaper（服务 1w+ 用户的 AI 教育平台）',
+    logo: '/logos/logo_thinkthinksyn.png',
+    logoAlt: 'ThinkThinkSyn / KongPaper Logo',
+    department: '香港 DSE / IELTS 在线教育',
+    product: 'KongPaper（AI 教育平台）',
     role: '全栈开发实习生',
     period: '2025.06 — 2025.09',
     city: '深圳',
-    stack: ['Next.js 15', 'React', 'TypeScript', 'SWR', 'Zustand', 'Socket.IO'],
-    impact: '三端 Classroom 权限闭环 · BAFS / ICT / 数学多学科出卷注册机制',
-    bullets: [
-      '参与学校管理员、教师、学生三端课堂管理建设与角色守卫，统一 API、Hooks 与类型契约',
-      '交付 MCQ / Listening 分题型作答查看器，打通教师 AI 出卷到学生提交批改全链路',
-      '抽象 paper type 注册机制扩展 DSE 多学科出卷能力，消除重复页面接入成本',
+    website: 'https://kongpaper.com',
+    websiteLabel: 'kongpaper.com',
+    scaleTag: '10,000+ C 端用户 · 多角色三端协同',
+    overview:
+      '参与累计服务 1w+ 用户的 C 端 AI 教育平台，覆盖 AI 题目生成、作文批改、三端课堂管理、升学查询与学习数据分析全链路工程交付。',
+    metrics: [
+      { value: '10,000+', label: '累计服务香港 DSE / IELTS 在线教育用户' },
+      { value: '3 端协同', label: '学校管理员 / 教师 / 学生角色守卫与统一契约' },
+      { value: '3 大新学科', label: 'BAFS / ICT / 数学统一 paper type 注册架构' },
+    ],
+    modules: [
+      {
+        title: '多角色 Classroom 权限与实体管理',
+        detail:
+          '参与学校管理员、教师与学生三端建设，交付学校、班房、教师、学生、管理员等实体管理页面及角色守卫，统一课堂管理 API、Hooks、类型与权限入口。',
+      },
+      {
+        title: '学生作业与教师出卷闭环',
+        detail:
+          '建设学生作业列表/详情及 MCQ、Listening 分题型作答查看器，打通教师 AI 试卷生成、作业创建与发布链路，并统一课堂 API、类型和双端页面状态。',
+      },
+      {
+        title: 'DSE 多学科试卷注册工程',
+        detail:
+          '扩展 BAFS、ICT 与数学试卷生成能力，新增统一 API、数据 Hooks、页面路由与 paper type 注册机制，显著减少多学科生成页面的重复接入成本。',
+      },
+    ],
+    stack: [
+      'Next.js 15',
+      'React',
+      'TypeScript',
+      'SWR',
+      'Zustand',
+      'Tailwind CSS',
+      'NextAuth',
+      'Socket.IO',
     ],
   },
 ]

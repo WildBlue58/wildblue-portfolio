@@ -171,7 +171,7 @@ export function SwitchboardHero() {
       aria-label="WildBlue 交互开关矩阵首屏"
     >
       {/* Top navigation bar */}
-      <header className="mx-auto flex w-full max-w-[1380px] items-center justify-between px-5 pt-5 pb-3 sm:px-8">
+      <header className="flex w-full items-center justify-between px-5 pt-5 pb-3 sm:px-8 lg:px-12 xl:px-16">
         <a
           href="#top"
           className="group inline-flex items-center gap-2.5 text-sm font-medium tracking-tight text-white no-underline"
@@ -203,9 +203,9 @@ export function SwitchboardHero() {
       </header>
 
       {/* Interactive Switchboard Canvas */}
-      <div className="mx-auto flex w-full max-w-[1380px] flex-1 flex-col justify-center px-4 py-4 sm:px-8">
+      <div className="flex w-full flex-1 flex-col justify-center px-4 py-4 sm:px-8 lg:px-12 xl:px-16">
         <div
-          className="grid w-full touch-none gap-[5px] sm:gap-[7px] md:gap-[8px]"
+          className="grid w-full touch-none gap-[5px] sm:gap-[7px] lg:gap-[8px] xl:gap-[10px]"
           style={{
             gridTemplateColumns: `repeat(${baseSpec.cols}, minmax(0, 1fr))`,
           }}
@@ -293,7 +293,7 @@ export function SwitchboardHero() {
       </div>
 
       {/* Bottom statement row (Switchboard Folio bottom hierarchy) */}
-      <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 items-end gap-6 border-t border-white/15 px-5 pt-6 pb-8 sm:px-8 lg:grid-cols-12 lg:py-8">
+      <div className="grid w-full grid-cols-1 items-end gap-6 border-t border-white/15 px-5 pt-6 pb-8 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-8 xl:px-16">
         <div className="lg:col-span-7">
           <h1 className="font-display text-[26px] leading-[1.14] font-semibold tracking-[-0.03em] text-balance text-white sm:text-5xl sm:leading-[1.08]">
             AI 全栈与前端交互工程师。

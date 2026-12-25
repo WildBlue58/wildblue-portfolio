@@ -67,7 +67,7 @@ export function ScrollWallsShowcase({ onSelectProject }: ScrollWallsShowcaseProp
       ].join(' ')}
       aria-label="3D 弧面真机作品墙"
     >
-      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div className="relative mx-auto max-w-[1640px] px-5 sm:px-8 lg:px-12">
         {/* Desktop 3D curved ribbon walls flanking the center manifesto */}
         <div className="relative grid grid-cols-1 items-center gap-10 lg:min-h-[680px] lg:grid-cols-12">
           {/* Left 3D Wall (Desktop) */}

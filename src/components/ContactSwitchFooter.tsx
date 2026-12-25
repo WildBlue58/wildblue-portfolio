@@ -47,7 +47,7 @@ export function ContactSwitchFooter() {
         className="on-cobalt bg-cobalt pb-28 text-white sm:pb-32"
         aria-label="联系方式与互动开关条"
       >
-        <div className="mx-auto max-w-[1380px] px-5 pt-20 sm:px-8 sm:pt-28">
+        <div className="mx-auto max-w-[1640px] px-5 pt-20 sm:px-8 lg:px-12 sm:pt-28">
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h2 className="font-display text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-balance text-white sm:text-5xl">
